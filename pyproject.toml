@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "joinup-code-test"
-version = "0.0.0"
+version = "1.0.0"
 description = "Joinup code test"
 authors = ["Antonio D. Barquero Cuadrado <anbarquer@gmail.com>"]
 license = "MIT"
