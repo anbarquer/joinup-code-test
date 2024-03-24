@@ -1,0 +1,44 @@
+[tool.poetry]
+name = "joinup-code-test"
+version = "0.0.0"
+description = "Joinup code test"
+authors = ["Antonio D. Barquero Cuadrado <anbarquer@gmail.com>"]
+license = "MIT"
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+Django = "5.0.3"
+djangorestframework = "3.15.0"
+django-sms = "0.7.0"
+gunicorn = "21.2.0"
+psycopg2-binary = "2.9.9"
+phonenumbers = "8.13.32"
+mozilla-django-oidc = "4.0.1"
+
+
+[tool.poetry.group.dev.dependencies]
+bump2version = "1.0.1"
+coverage = "7.4.4"
+flake8 = "7.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.coverage.report]
+fail_under = 70
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self\\.debug",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "migrations"
+]
+omit = [
+        "*tests*",
+        "*__init__*"
+]
