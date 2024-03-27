@@ -5,6 +5,8 @@ import logging
 from django.conf import settings
 from django.core.mail import send_mail
 import time
+from celery import shared_task
+
 from sms import send_sms
 
 logger = logging.getLogger('gunicorn.error')
@@ -15,6 +17,7 @@ def mock_long_running_process(
     time.sleep(10)
 
 
+@shared_task
 def send_register_email(
     email: str,
 ) -> None:
@@ -34,6 +37,7 @@ def send_register_email(
     logger.debug('SUCCESS. Email sent to %s' % email)
 
 
+@shared_task
 def send_register_sms(
     phone: str,
 ) -> None:

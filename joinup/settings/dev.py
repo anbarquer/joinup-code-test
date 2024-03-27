@@ -11,3 +11,8 @@ DATABASES = {
         'PORT': os.environ.get('POSTGRES_PORT'),
     }
 }
+
+# Configure Celery with Django
+# https://docs.celeryq.dev/en/main/django/first-steps-with-django.html
+CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL')
+CELERY_RESULT_BACKEND = os.environ.get('CELERY_RESULT_BACKEND')

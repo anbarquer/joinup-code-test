@@ -99,3 +99,9 @@ EMAIL_MESSAGE = 'You\'re successfully registered'
 SMS_MESSAGE = 'You\'re successfully registered'
 SMS_ORIGINATOR = '+34666666666'
 SMS_BACKEND = 'sms.backends.dummy.SmsBackend'
+
+
+# Configure Celery with Django
+# https://docs.celeryq.dev/en/main/django/first-steps-with-django.html
+CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL')
+CELERY_RESULT_BACKEND = os.environ.get('CELERY_RESULT_BACKEND')
