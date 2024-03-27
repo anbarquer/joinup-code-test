@@ -4,6 +4,9 @@
 
 * [Prerequisites](#prerequisites)
 * [Local development](#local-development)
+* [Code test setup](#code-test-setup)
+* [User management](#user-management)
+* [E2E tests](#e2e-tests)
 * [Code style](#code-style)
 * [License](#license)
 * [Versioning](#versioning)
@@ -108,6 +111,80 @@ make coverage
 ```
 
 If there is no error then you're ready to go.
+
+## Code test setup
+
+There is a provided script to set up the local environment in ``docker-compose/0-init-local-env.sh`` script. Upon start using ``make start`` or launching the project with compose the following actions are executed:
+* Gather all the static files for the admin console
+* Create new migrations (if needed)
+* Apply them to the database
+* Load challenge data using fixtures in ``joinup/fixtures`` folder
+
+If everything goes well then after start you will have the service up and running and can access to the admin console with the following user/passwd: ``joinup/codetest``
+
+The answers to the questions in the requirements document are stored in [QUESTIONS.md](QUESTIONS) file.
+
+## User management
+
+In order to provide a process to protect the users data ownership for the sake of convenience there is a mocked user validation using ``Authentication`` header with tokens. The credentials are stored in ``AUTH_TOKENS`` settings.
+
+Also, this test includes an example authentication backend for Keycloak and OIDC in ``authenticatin/backends.py`` using this [library](https://pypi.org/project/drf-keycloak-auth/)
+
+## E2E tests
+
+* Create a new user with client creation role permissions
+
+```bash
+curl --request POST \
+  --url http://0.0.0.0:8000/api/<version>/signup/ \
+  --header 'Authorization: Bearer joinup-code-test-token-1' \
+  --header 'Content-Type: application/json' \
+  --header 'User-Agent: insomnia/2023.5.8' \
+  --data '{
+    "first_name": "New",
+    "last_name": "User",
+    "email": "new_user@example.com",
+    "phone": "+34666666666",
+    "hobbies": "books"
+}'
+```
+
+
+* Create a new user without a ``Authentication`` header:
+
+```bash
+curl --request POST \
+  --url http://0.0.0.0:8000/api/<version>/signup/ \
+  --header 'Content-Type: application/json' \
+  --header 'User-Agent: insomnia/2023.5.8' \
+  --data '{
+    "first_name": "New",
+    "last_name": "User",
+    "email": "new_uasaad7@example.com",
+    "phone": "+34666666666",
+    "hobbies": "books"
+}'
+```
+
+* Get user information with a registered user:
+
+```bash
+curl --request GET \
+  --url http://0.0.0.0:8000/api/<version>/profile/ \
+  --header 'Authorization: Bearer joinup-code-test-token-1' \
+  --header 'User-Agent: insomnia/2023.5.8'
+```
+
+* Get user information with a non registered user:
+
+```bash
+curl --request GET \
+  --url http://0.0.0.0:8000/api/<version>>/profile/ \
+  --header 'Authorization: Bearer not-registered' \
+  --header 'User-Agent: insomnia/2023.5.8'
+```
+
+**IMPORTANT**: ``<version>`` is a placeholder that needs to be fulfilled with ``v1.0.0`` for the syn versions and ``v1.1.0`` for the async one.
 
 ## Code style
 
