@@ -8,4 +8,3 @@ class Client(models.Model):
     hobbies = models.TextField()
     is_email_validated = models.BooleanField(default=False)
     is_phone_validated = models.BooleanField(default=False)
-

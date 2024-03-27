@@ -32,9 +32,7 @@ def send_email_on_register(
     **kwargs,
 ):
     if created:
-        send_register_email(
-            email=instance.email,
-        )
+        send_register_email.delay(instance.email,)
 
 
 @receiver(post_save, sender=Client)
@@ -45,6 +43,4 @@ def send_sms_on_register(
     **kwargs,
 ):
     if created:
-        send_register_sms(
-            phone=instance.phone,
-        )
+        send_register_sms.delay(instance.phone,)

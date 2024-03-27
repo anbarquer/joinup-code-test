@@ -15,8 +15,8 @@ class ClientTests(TestCase):
         self.client = APIClient()
 
     def test_signup_ok(self):
-        with mock.patch('authentication.signals.send_register_email') as mock_send_register_email:
-            with mock.patch('authentication.signals.send_register_sms') as mock_send_register_sms:
+        with mock.patch('authentication.signals.send_register_email.delay') as mock_send_register_email:
+            with mock.patch('authentication.signals.send_register_sms.delay') as mock_send_register_sms:
                 with mock.patch('authentication.permissions.mock_get_token') as mocked_token:
                     mocked_token.return_value = 'joinup-code-test-token-1'
                     response = self.client.post(

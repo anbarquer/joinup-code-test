@@ -8,4 +8,4 @@ class UsersConfig(AppConfig):
     name = 'authentication'
 
     def ready(self):
-        from . import signals
+        from . import signals  # noqa
