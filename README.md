@@ -139,7 +139,6 @@ curl --request POST \
   --url http://0.0.0.0:8000/api/<version>/signup/ \
   --header 'Authorization: Bearer joinup-code-test-token-1' \
   --header 'Content-Type: application/json' \
-  --header 'User-Agent: insomnia/2023.5.8' \
   --data '{
     "first_name": "New",
     "last_name": "User",
@@ -156,7 +155,6 @@ curl --request POST \
 curl --request POST \
   --url http://0.0.0.0:8000/api/<version>/signup/ \
   --header 'Content-Type: application/json' \
-  --header 'User-Agent: insomnia/2023.5.8' \
   --data '{
     "first_name": "New",
     "last_name": "User",
@@ -171,8 +169,7 @@ curl --request POST \
 ```bash
 curl --request GET \
   --url http://0.0.0.0:8000/api/<version>/profile/ \
-  --header 'Authorization: Bearer joinup-code-test-token-1' \
-  --header 'User-Agent: insomnia/2023.5.8'
+  --header 'Authorization: Bearer joinup-code-test-token-1'
 ```
 
 * Get user information with a non registered user:
@@ -180,8 +177,7 @@ curl --request GET \
 ```bash
 curl --request GET \
   --url http://0.0.0.0:8000/api/<version>>/profile/ \
-  --header 'Authorization: Bearer not-registered' \
-  --header 'User-Agent: insomnia/2023.5.8'
+  --header 'Authorization: Bearer not-registered'
 ```
 
 **IMPORTANT**: ``<version>`` is a placeholder that needs to be fulfilled with ``v1.0.0`` for the syn versions and ``v1.1.0`` for the async one.
